@@ -74,22 +74,22 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Render Random Banner ONCE ---
   function applyRandomBanner() {
     const banners = [
-      { src: "banners/cbg-01.gif", rgb: [85, 83, 73] },
-      { src: "banners/cbg-02.gif", rgb: [99, 97, 89] },
-      { src: "banners/cbg-03.gif", rgb: [118, 120, 120] },
-      { src: "banners/cbg-04.gif", rgb: [102, 105, 91] },
-      { src: "banners/cbg-05.gif", rgb: [110, 107, 102] },
-      { src: "banners/cbg-06.gif", rgb: [52, 49, 47] },
-      { src: "banners/cbg-07.gif", rgb: [43, 42, 46] },
-      { src: "banners/cbg-08.gif", rgb: [35, 34, 36] },
-      { src: "banners/cbg-09.gif", rgb: [71, 103, 139] },
-      { src: "banners/cbg-10.gif", rgb: [67, 83, 103] },
-      { src: "banners/cbg-13.gif", rgb: [122, 119, 146] },
-      { src: "banners/cbg-14.gif", rgb: [119, 90, 103] },
-      { src: "banners/cbg-15.gif", rgb: [61, 60, 120] },
+      "banners/cbg-01.gif",
+      "banners/cbg-02.gif",
+      "banners/cbg-03.gif",
+      "banners/cbg-04.gif",
+      "banners/cbg-05.gif",
+      "banners/cbg-06.gif",
+      "banners/cbg-07.gif",
+      "banners/cbg-08.gif",
+      "banners/cbg-09.gif",
+      "banners/cbg-10.gif",
+      "banners/cbg-14.gif",
+      "banners/cbg-15.gif",
     ];
 
-    const selectedBannerSrc = banners[Math.floor(Math.random() * banners.length)].src;
+    const selectedBannerSrc =
+      banners[Math.floor(Math.random() * banners.length)];
 
     // Target the single master banner
     const mainBanner = document.getElementById("main-banner");

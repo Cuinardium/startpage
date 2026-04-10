@@ -1,5 +1,5 @@
 /* Import your generated colors */
-@import url("matugen-colors.css");
+@import url("./matugen/matugen-colors.css");
 
 /* Reset & Base */
 * {
