@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="startpage for firefox" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <title>Startpage</title>
+  </head>
+  <body>
+    <div class="clock">
+      <div class="clock-time"></div>
+      <div class="clock-date"><i class="far fa-calendar-alt"></i></div>
+    </div>
+
+    <div class="search">
+      <i class="fas fa-search search-icon"></i>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search..."
+        autofocus
+      />
+    </div>
+
+    <nav class="tab-nav">
+      <button
+        class="tab-btn active"
+        onclick="switchTab('work')"
+        data-color="var(--primary)"
+      >
+        <i class="fas fa-briefcase"></i> Work
+      </button>
+      <button
+        class="tab-btn"
+        onclick="switchTab('dev')"
+        data-color="var(--secondary)"
+      >
+        <i class="fas fa-code"></i> Dev
+      </button>
+      <button
+        class="tab-btn"
+        onclick="switchTab('chill')"
+        data-color="var(--tertiary)"
+      >
+        <i class="fas fa-couch"></i> Chill
+      </button>
+    </nav>
+
+    <main class="tab-content">
+      <div class="category-banner">
+        <img id="main-banner" alt="Banner" />
+      </div>
+
+      <div class="tab-sections-wrapper">
+        <section id="work" class="category-group active">
+          <div class="container work-cat">
+            <h2><i class="fas fa-cloud"></i> Cloudpatrol</h2>
+            <a href="https://teams.microsoft.com"
+              ><i class="fas fa-people-group"></i> Teams</a
+            >
+            <a
+              href="https://learn.microsoft.com/en-us/training/courses/ai-102t00"
+              ><i class="fas fa-book-journal-whills"></i> Azure AI course</a
+            >
+            <a href="https://ai.azure.com"
+              ><i class="fab fa-sith"></i> Foundry</a
+            >
+            <a href="https://portal.azure.com"
+              ><i class="fab fa-microsoft"></i> Azure</a
+            >
+          </div>
+          <div class="container work-cat">
+            <h2><i class="fas fa-briefcase"></i> Workspace</h2>
+            <a href="https://mail.google.com"
+              ><i class="fas fa-envelope"></i> Gmail</a
+            >
+            <a href="https://drive.google.com"
+              ><i class="fab fa-google-drive"></i> Drive</a
+            >
+            <a href="https:/gemini.google.com"
+              ><i class="fab fa-galactic-senate"></i> Gemini</a
+            >
+            <a href="https:/web.whatsapp.com"
+              ><i class="fa-brands fa-whatsapp"></i> WhatsApp</a
+            >
+          </div>
+          <div class="container work-cat">
+            <h2><i class="fas fa-graduation-cap"></i> ITBA</h2>
+            <a href="https://campus.itba.edu.ar/ultra/stream"
+              ><i class="fas fa-book"></i> Campus</a
+            >
+            <a href="https://sga.itba.edu.ar"><i class="fas fa-cog"></i> SGA</a>
+            <a href="https://itba.edu.ar"
+              ><i class="fas fa-building-columns"></i> Institución</a
+            >
+            <a href="https://jobboard.universia.net/itbanet?dateFrom=all&page=1"
+              ><i class="fas fa-file-contract"></i> Empleos</a
+            >
+          </div>
+        </section>
+
+        <section id="dev" class="category-group">
+          <div class="container dev-cat">
+            <h2><i class="fas fa-code"></i> Development</h2>
+            <a href="https://github.com"
+              ><i class="fab fa-github"></i> GitHub</a
+            >
+            <a href="https://home.atlassian.com/"
+              ><i class="fab fa-bitbucket"></i> Bitbucket</a
+            >
+            <a href="https://chatgpt.com"
+              ><i class="fas fa-robot"></i> ChatGPT</a
+            >
+            <a href="https://stackoverflow.com"
+              ><i class="fab fa-stack-overflow"></i> Stack Overflow</a
+            >
+          </div>
+          <div class="container dev-cat">
+            <h2><i class="fas fa-trophy"></i> Challenges</h2>
+            <a href="https://www.kaggle.com"
+              ><i class="fas fa-brain"></i> Kaggle</a
+            >
+            <a href="https://leetcode.com"
+              ><i class="fas fa-code"></i> LeetCode</a
+            >
+            <a href="https://exercism.org"
+              ><i class="fas fa-terminal"></i> Exercism</a
+            >
+            <a href="https://adventofcode.com"
+              ><i class="fas fa-tree"></i> AoC</a
+            >
+          </div>
+          <div class="container dev-cat">
+            <h2><i class="fas fa-book-open"></i> Resources</h2>
+            <a href="https://musicforprogramming.net"
+              ><i class="fas fa-binary"></i> Music</a
+            >
+            <a href="https://news.ycombinator.com"
+              ><i class="fab fa-hacker-news"></i> HackerNews</a
+            >
+            <a href="https://www.uber.com/blog/engineering"
+              ><i class="fab fa-uber"></i> Uber Blog</a
+            >
+            <a href="https://netflixtechblog.com"
+              ><i class="fab fa-netflix"></i> Netflix</a
+            >
+          </div>
+        </section>
+
+        <section id="chill" class="category-group">
+          <div class="container chill-cat">
+            <h2><i class="fas fa-hashtag"></i> Social</h2>
+            <a href="https://twitter.com"
+              ><i class="fab fa-x-twitter"></i> Twitter</a
+            >
+            <a href="https://www.instagram.com"
+              ><i class="fab fa-instagram"></i> Instagram</a
+            >
+            <a href="https://www.reddit.com"
+              ><i class="fab fa-reddit"></i> Reddit</a
+            >
+            <a href="https://www.promiedos.com.ar"
+              ><i class="fas fa-futbol"></i> Promiedos</a
+            >
+          </div>
+          <div class="container chill-cat">
+            <h2><i class="fas fa-gamepad"></i> Gaming</h2>
+            <a href="https://twitch.tv"><i class="fab fa-twitch"></i> Twitch</a>
+            <a href="https://kick.com/Vonfre"
+              ><i class="fas fa-bolt"></i> Kick</a
+            >
+            <a href="https://store.steampowered.com"
+              ><i class="fab fa-steam"></i> Steam</a
+            >
+            <a href="https://mobalytics.gg/lol"
+              ><i class="fas fa-headset"></i> LoL</a
+            >
+          </div>
+          <div class="container chill-cat">
+            <h2><i class="fas fa-video"></i> Video</h2>
+            <a href="https://www.youtube.com"
+              ><i class="fab fa-youtube"></i> YouTube</a
+            >
+            <a href="https://www.flow.com.ar"
+              ><i class="fas fa-play"></i> Flow</a
+            >
+            <a href="https://www.disneyplus.com"
+              ><i class="fas fa-plus"></i> Disney+</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
