@@ -110,7 +110,7 @@ body {
   display: flex;
   flex-direction: row; 
   align-items: stretch;
-  gap: 2.5em;
+  gap: 1.5em;
 }
 
 /* Static Vertical Banner */
@@ -139,20 +139,20 @@ body {
 }
 
 /* Tab Sections (Grid Stacking) */
+/* Find .category-group and update it */
 .category-group {
-  grid-area: 1 / 1; /* Stacks all 3 tabs exactly on top of each other */
+  grid-area: 1 / 1; 
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
-  gap: 2em;
+  
+  grid-template-columns: repeat(3, minmax(0, 1fr)); 
+  
+  gap: 1.5em; /* Slightly smaller gap to prevent squishing */
   align-content: stretch;
   
-  /* Hidden State (Exiting) */
   opacity: 0;
   visibility: hidden;
-  transform: translateY(15px) scale(0.98); /* Slight drop and shrink */
-  pointer-events: none; /* Prevents clicking invisible links */
-  
-  /* Smooth transition for leaving the tab */
+  transform: translateY(15px) scale(0.98); 
+  pointer-events: none; 
   transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.4s;
 }
 
@@ -178,14 +178,39 @@ body {
   }
 }
 
-/* Responsive adjustment for mobile */
-@media (max-width: 850px) {
+@media (orientation: portrait) and (min-width: 768px) {
+  .tab-content {
+    flex-direction: row; /* Keeps the banner on the left */
+  }
+  
+  .category-banner {
+    width: 480px; /* Slightly wider for large screens, stays vertical */
+    max-width: 50vw;
+  }
+  
+  .category-group {
+    /* Stacks the 3 cards vertically into one column to fill the empty height! */
+    grid-template-columns: 1fr; 
+    gap: 2em; 
+  }
+}
+
+/* 2. Mobile Screens (Phones) */
+@media (max-width: 767px) {
   .tab-content {
     flex-direction: column; 
   }
+  
   .category-banner {
-    width: 100%;
-    height: 250px; 
+    /* Keeps your GIF vertical, centers it, and prevents it from squishing */
+    width: 240px; 
+    height: 350px; 
+    margin: 0 auto; 
+  }
+  
+  .category-group {
+    /* Stack cards into a single column for narrow phone screens */
+    grid-template-columns: 1fr;
   }
 }
 
