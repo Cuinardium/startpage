@@ -104,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateClock, 1000);
 
   // Search
+  // Search
   const searchInput = document.querySelector(".search-input");
 
   if (searchInput) {
@@ -112,18 +113,36 @@ document.addEventListener("DOMContentLoaded", () => {
         const query = this.value.trim();
         if (query === "") return;
 
-        const [prefix, ...searchTerms] = query.split(" ");
-        const searchTerm = searchTerms.join(" ");
-
+        // Define shortcuts
         const shortcuts = {
-          "y:": `https://www.youtube.com/results?search_query=${searchTerm}`,
-          "r:": `https://www.reddit.com/search?q=${searchTerm}`,
-          "gh:": `https://github.com/search?q=${searchTerm}`,
+          "y:": "https://www.youtube.com/results?search_query=",
+          "r:": "https://www.reddit.com/search?q=",
+          "gh:": "https://github.com/search?q=",
         };
 
-        if (prefix in shortcuts && searchTerm) {
-          window.location.href = shortcuts[prefix];
+        // Check if the query starts with any of the keys (e.g., "y:")
+        const foundPrefix = Object.keys(shortcuts).find((p) =>
+          query.startsWith(p),
+        );
+
+        if (foundPrefix) {
+          // Extract everything after the prefix (e.g., after "y:")
+          const searchTerm = query.substring(foundPrefix.length).trim();
+
+          if (searchTerm) {
+            window.location.href =
+              shortcuts[foundPrefix] + encodeURIComponent(searchTerm);
+          } else {
+            // If they just typed "y:", go to the site's homepage
+            const homepages = {
+              "y:": "https://www.youtube.com",
+              "r:": "https://www.reddit.com",
+              "gh:": "https://www.github.com",
+            };
+            window.location.href = homepages[foundPrefix];
+          }
         } else {
+          // Default to Google Search
           window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
         }
       }
